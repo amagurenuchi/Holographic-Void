@@ -3074,10 +3074,11 @@ t[#t + 1] = Def.ActorFrame {
 			
 			local parent = self:GetParent()
 			local profile = PROFILEMAN:GetProfile(PLAYER_1)
-			local onlineRating = DLMAN:IsLoggedIn() and DLMAN:GetSkillsetRating("Overall") or 0
+			local loggedIn = DLMAN and DLMAN.IsLoggedIn and DLMAN:IsLoggedIn()
+			local onlineRating = loggedIn and DLMAN.GetSkillsetRating and DLMAN:GetSkillsetRating("Overall") or 0
 			local localRating = profile and profile:GetPlayerRating() or 0
 			local useLocal = parent and parent.hv_nameCycling and parent.hv_showingLocalName
-			local rating = useLocal and localRating or onlineRating
+			local rating = (not loggedIn or useLocal) and localRating or onlineRating
 			self:settextf("%.2f", rating):diffuse(HVColor.GetMSDRatingColor(rating))
 		end,
 		LoginMessageCommand = function(self) self:playcommand("Set") end,
