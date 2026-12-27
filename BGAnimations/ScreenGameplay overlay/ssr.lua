@@ -47,6 +47,7 @@ return Def.ActorFrame {
 			self:visible(canShowSSR())
 			local ssr = updateSSR()
 			if ssrTextActor then
+				if ssr < 1 then ssr = 0 end
 				ssrTextActor:settextf("%0.2f", ssr):diffuse(HVColor.GetMSDRatingColor(ssr))
 			end
 		end)
